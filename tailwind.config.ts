@@ -11,16 +11,40 @@ const config: Config = {
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
-        intly: {
-          purple: "#8B5CF6",
-          pink: "#EC4899",
-          amber: "#F59E0B",
-          cream: "#FFFBF7",
-          indigo: "#312E81",
+        // Intly Lagoon tokens (CSS variables switch between day and bedtime).
+        lg: {
+          bg: "var(--l-bg)",
+          surface: "var(--l-surface)",
+          raised: "var(--l-raised)",
+          ink: "var(--l-ink)",
+          muted: "var(--l-muted)",
+          line: "var(--l-line)",
+          primary: "var(--l-primary)",
+          "on-primary": "var(--l-on-primary)",
+          link: "var(--l-link)",
+          star: "var(--l-star)",
+        },
+        // Illustration tints, the same in both modes.
+        tint: {
+          butter: "#F2C94C",
+          sky: "#8DB8D9",
+          sage: "#8FB39A",
+          coral: "#F08A6C",
+          lilac: "#E8C7E0",
+          sea: "#A7D3D6",
+          jungle: "#B9D48C",
+        },
+        bedtime: {
+          DEFAULT: "#0E1424",
+          surface: "#162038",
+          raised: "#1E2A47",
+          ink: "#EEF2FA",
+          muted: "#9AA6C0",
+          primary: "#7D9BFF",
         },
       },
-      backgroundImage: {
-        intly: "url('/images/Dinosaure.png')",
+      fontFamily: {
+        serif: ["var(--font-fraunces)", "Georgia", "serif"],
       },
       animation: {
         float: "float 6s ease-in-out infinite",

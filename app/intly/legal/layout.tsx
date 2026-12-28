@@ -1,5 +1,6 @@
 import { PropsWithChildren } from "react";
+import { DocShell } from "../components/DocShell";
 
-export default function LegalLayout({ children }: PropsWithChildren) {
-  return <div className={`flex flex-col items-center justify-center text-white p-8 md:px-[20%]`}>{children}</div>;
+export default function Layout({ children }: PropsWithChildren) {
+  return <DocShell>{children}</DocShell>;
 }
