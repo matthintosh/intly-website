@@ -1,512 +1,362 @@
-"use client";
-
-import {
-  Camera,
-  ShieldCheck,
-  Palette,
-  Upload,
-  Wand2,
-  BookOpen,
-  Sparkles,
-  Menu,
-  X,
-} from "lucide-react";
-import Image from "next/image";
+import { BookOpen, FileText, Library, Moon, Star as StarIcon, Sun, Type, Volume2 } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { Navbar } from "./components/Navbar";
+import { LogoTile, Phone, SiteFooter, Star, StoreBadges } from "./components/brand";
 
 export default function Intly() {
   return (
-    <div className="min-h-screen bg-[#FFFBF7] dark:bg-[#0C0A1D] text-gray-900 dark:text-gray-100 overflow-x-hidden">
+    <>
       <Navbar />
       <main>
         <Hero />
-        <Features />
         <HowItWorks />
-        <Showcase />
-        <CTA />
+        <Reading />
+        <Books />
+        <Family />
+        <Bedtime />
       </main>
-      <Footer />
+      <SiteFooter />
+    </>
+  );
+}
+
+/* ---------- Hero ---------- */
+
+function Cover({
+  tint,
+  spine,
+  icon: Icon,
+  iconFill,
+  className = "",
+}: {
+  tint: string;
+  spine: string;
+  icon: typeof Moon;
+  iconFill: string;
+  className?: string;
+}) {
+  return (
+    <div
+      className={`flex aspect-[4/5] items-center justify-center rounded-[6px_18px_18px_6px] ${className}`}
+      style={{ background: tint, boxShadow: `inset 10px 0 0 ${spine}, 0 18px 40px -16px rgba(22,32,51,0.35)` }}
+      aria-hidden="true"
+    >
+      <Icon size={48} strokeWidth={1.75} color="#162033" fill={iconFill} />
     </div>
   );
 }
 
-const Navbar = () => {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
+function Hero() {
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-white/80 dark:bg-[#0C0A1D]/80 backdrop-blur-xl shadow-sm"
-          : "bg-transparent"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          <div className="flex items-center gap-2">
-            <Image
-              src="/images/IntlyLogo.svg"
-              alt="Logo Intly"
-              width={36}
-              height={36}
-            />
-            <span className="text-2xl font-bold gradient-text">Intly</span>
-          </div>
-
-          <div className="hidden md:flex items-center gap-8">
-            <a
-              href="#features"
-              className="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-intly-purple transition-colors"
-            >
-              Fonctionnalités
-            </a>
-            <a
-              href="#how-it-works"
-              className="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-intly-purple transition-colors"
-            >
-              Comment ça marche
-            </a>
-            <a
-              href="#download"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white gradient-bg hover:opacity-90 transition-opacity shadow-lg shadow-purple-500/25"
-            >
-              <Sparkles size={16} />
-              Télécharger
-            </a>
-          </div>
-
-          <button
-            className="md:hidden p-2"
-            onClick={() => setMobileOpen(!mobileOpen)}
-          >
-            {mobileOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </div>
-      </div>
-
-      {mobileOpen && (
-        <div className="md:hidden bg-white/95 dark:bg-[#0C0A1D]/95 backdrop-blur-xl border-t border-gray-100 dark:border-gray-800">
-          <div className="px-4 py-4 flex flex-col gap-4">
-            <a
-              href="#features"
-              className="text-sm font-medium text-gray-600 dark:text-gray-300"
-              onClick={() => setMobileOpen(false)}
-            >
-              Fonctionnalités
-            </a>
-            <a
-              href="#how-it-works"
-              className="text-sm font-medium text-gray-600 dark:text-gray-300"
-              onClick={() => setMobileOpen(false)}
-            >
-              Comment ça marche
-            </a>
-            <a
-              href="#download"
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white gradient-bg"
-              onClick={() => setMobileOpen(false)}
-            >
-              <Sparkles size={16} />
-              Télécharger
-            </a>
-          </div>
-        </div>
-      )}
-    </nav>
-  );
-};
-
-const Hero = () => {
-  return (
-    <section className="relative min-h-screen flex items-center pt-16">
-      {/* Gradient mesh background */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-20 -left-40 w-96 h-96 bg-purple-300/30 dark:bg-purple-900/20 rounded-full blur-3xl animate-pulse-soft" />
-        <div
-          className="absolute top-40 right-0 w-80 h-80 bg-pink-300/30 dark:bg-pink-900/20 rounded-full blur-3xl animate-pulse-soft"
-          style={{ animationDelay: "1s" }}
-        />
-        <div
-          className="absolute bottom-20 left-1/3 w-72 h-72 bg-amber-200/30 dark:bg-amber-900/10 rounded-full blur-3xl animate-pulse-soft"
-          style={{ animationDelay: "2s" }}
-        />
-      </div>
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-          {/* Text content */}
-          <div className="text-center lg:text-left">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 text-sm font-medium mb-8">
-              <Sparkles size={14} />
-              Propulsé par l&apos;Intelligence Artificielle
-            </div>
-
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6">
-              Transforme les photos de tes enfants en{" "}
-              <span className="gradient-text">histoires magiques</span>
-            </h1>
-
-            <p className="text-lg sm:text-xl text-gray-600 dark:text-gray-400 leading-relaxed mb-10 max-w-xl mx-auto lg:mx-0">
-              Avec Intly, transforme les précieux moments de tes enfants en
-              contes enchanteurs qu&apos;ils aimeront lire encore et encore.
-            </p>
-
-            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-              <a
-                href="https://apps.apple.com/fr/app/intly/id6736653996"
-                className="transform hover:scale-105 transition-transform"
-              >
-                <Image
-                  src="/images/AppStoreDownload.svg"
-                  alt="Télécharger sur l'App Store"
-                  width={180}
-                  height={54}
-                  style={{ objectFit: "contain" }}
-                />
-              </a>
-              <a
-                href="https://play.google.com/store/apps/details?id=io.geniuscodecraft.intly&pcampaignid=web_share"
-                className="transform hover:scale-105 transition-transform"
-              >
-                <Image
-                  src="/images/GooglePlayDownload.png"
-                  alt="Télécharger sur Google Play"
-                  width={180}
-                  height={54}
-                  style={{ objectFit: "contain" }}
-                />
-              </a>
-            </div>
-          </div>
-
-          {/* Phone mockup */}
-          <div className="flex justify-center lg:justify-end">
-            <div className="relative animate-float">
-              <div className="absolute -inset-8 bg-gradient-to-r from-purple-400/20 to-pink-400/20 rounded-[4rem] blur-2xl" />
-
-              <div className="relative w-[280px] h-[580px] bg-gray-900 rounded-[3rem] p-3 shadow-2xl shadow-purple-500/10 border border-gray-700">
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-6 bg-gray-900 rounded-b-2xl z-10" />
-                <div className="w-full h-full rounded-[2.4rem] overflow-hidden relative bg-black">
-                  <Image
-                    src="/images/Intro.png"
-                    alt="Intly - Liste des histoires"
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
-
-const Features = () => {
-  const features = [
-    {
-      icon: Camera,
-      title: "Intuitif",
-      description:
-        "Sélectionne simplement les photos que tu souhaites pour créer ton histoire en quelques secondes.",
-      gradient: "from-purple-500 to-indigo-500",
-    },
-    {
-      icon: ShieldCheck,
-      title: "Sécurisé",
-      description:
-        "Tes photos sont protégées et personne d'autre que toi ne peut y avoir accès. Ta vie privée est notre priorité.",
-      gradient: "from-pink-500 to-rose-500",
-    },
-    {
-      icon: Palette,
-      title: "Personnalisable",
-      description:
-        "Choisis un thème pour ton histoire afin de la rendre encore plus passionnante et unique.",
-      gradient: "from-amber-500 to-orange-500",
-    },
-  ];
-
-  return (
-    <section id="features" className="relative py-24 sm:py-32">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-            Tout ce dont tu as besoin
-          </h2>
-          <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-            Intly combine simplicité, sécurité et créativité pour offrir une
-            expérience magique à toute la famille.
+    <section className="relative overflow-hidden">
+      <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-12 sm:px-8 lg:grid-cols-[1.25fr_1fr] lg:gap-8 lg:pb-28 lg:pt-20">
+        <div>
+          <h1 className="font-serif text-[2.75rem] font-semibold leading-[1.05] tracking-[-0.02em] sm:text-6xl lg:text-[3.75rem] xl:text-[4rem]">
+            Les photos du jour, <br className="hidden sm:block" />
+            l&apos;histoire du soir
+          </h1>
+          <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-lg-muted sm:text-xl">
+            Choisis quelques photos de ta journée. Intly écrit une histoire dont tes enfants sont les héros, à lire
+            ensemble au moment du coucher.
           </p>
+          <StoreBadges className="mt-9" />
+          <p className="mt-4 text-sm text-lg-muted">Gratuit sur iPhone et Android.</p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8">
-          {features.map((feature) => (
-            <div
-              key={feature.title}
-              className="group relative bg-white dark:bg-white/5 rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 dark:border-white/10 hover:-translate-y-1"
-            >
-              <div
-                className={`inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br ${feature.gradient} text-white mb-6 shadow-lg`}
-              >
-                <feature.icon size={24} />
-              </div>
-
-              <h3 className="text-xl font-bold mb-3">{feature.title}</h3>
-
-              <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-                {feature.description}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
-
-const HowItWorks = () => {
-  const steps = [
-    {
-      number: "1",
-      icon: Upload,
-      title: "Télécharge",
-      description:
-        "Ajoute les photos que tu souhaites inclure dans ton histoire.",
-    },
-    {
-      number: "2",
-      icon: Wand2,
-      title: "Personnalise",
-      description:
-        "Sélectionne un thème afin de donner vie à ton récit (optionnel).",
-    },
-    {
-      number: "3",
-      icon: BookOpen,
-      title: "Lis",
-      description:
-        "Partage un moment unique en lisant ton histoire avec ton (tes) enfant(s).",
-    },
-  ];
-
-  return (
-    <section
-      id="how-it-works"
-      className="relative py-24 sm:py-32 bg-gradient-to-b from-purple-50/50 to-pink-50/50 dark:from-purple-950/20 dark:to-pink-950/20"
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-            Comment ça marche ?
-          </h2>
-          <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-            Crée une histoire personnalisée en seulement 3 étapes simples.
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-8 relative">
-          {/* Connecting line (desktop) */}
-          <div className="hidden md:block absolute top-8 left-[20%] right-[20%] h-0.5 bg-gradient-to-r from-purple-300 via-pink-300 to-amber-300 dark:from-purple-700 dark:via-pink-700 dark:to-amber-700" />
-
-          {steps.map((step) => (
-            <div key={step.number} className="relative text-center">
-              <div className="relative inline-flex items-center justify-center w-16 h-16 rounded-full gradient-bg text-white text-2xl font-bold mb-6 shadow-lg shadow-purple-500/25 z-10">
-                {step.number}
-              </div>
-
-              <div className="flex justify-center mb-4">
-                <step.icon
-                  size={32}
-                  className="text-gray-700 dark:text-gray-300"
-                />
-              </div>
-
-              <h3 className="text-xl font-bold mb-3">{step.title}</h3>
-
-              <p className="text-gray-600 dark:text-gray-400 leading-relaxed max-w-xs mx-auto">
-                {step.description}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
-
-const Showcase = () => {
-  return (
-    <section className="relative py-24 sm:py-32 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-          {/* Phone mockup */}
-          <div className="flex justify-center order-2 lg:order-1">
-            <div className="relative animate-float">
-              <div className="absolute -inset-8 bg-gradient-to-r from-pink-400/20 to-amber-400/20 rounded-[4rem] blur-2xl" />
-              <div className="relative w-[280px] h-[580px] bg-gray-900 rounded-[3rem] p-3 shadow-2xl shadow-pink-500/10 border border-gray-700">
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-6 bg-gray-900 rounded-b-2xl z-10" />
-                <div className="w-full h-full rounded-[2.4rem] overflow-hidden relative bg-black">
-                  <Image
-                    src="/images/Intro2.png"
-                    alt="Intly - Lecture d'une histoire"
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-              </div>
-            </div>
+        <div className="relative mx-auto w-full max-w-[420px]">
+          {/* The three covers from the app's welcome screen fan out from behind the phone. */}
+          <div className="absolute -inset-x-[3%] top-[20%] xl:-inset-x-[8%] flex justify-between">
+            <Cover tint="#8DB8D9" spine="#7399BA" icon={Moon} iconFill="#7399BA" className="fan-left w-[44%] origin-bottom-right" />
+            <Cover tint="#8FB39A" spine="#76987F" icon={Sun} iconFill="#76987F" className="fan-right w-[44%] origin-bottom-left" />
           </div>
-
-          {/* Text content */}
-          <div className="text-center lg:text-left order-1 lg:order-2">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-6">
-              Des histoires qui prennent{" "}
-              <span className="gradient-text">vie</span>
-            </h2>
-            <p className="text-lg text-gray-600 dark:text-gray-400 leading-relaxed mb-8">
-              Chaque histoire est unique, générée par l&apos;intelligence
-              artificielle à partir des photos de tes enfants. Regarde-les
-              devenir les héros de leurs propres aventures.
-            </p>
-
-            <div className="space-y-4">
-              {[
-                "Histoires personnalisées avec les photos de tes enfants",
-                "Plusieurs thèmes disponibles pour varier les aventures",
-                "Interface simple adaptée à toute la famille",
-              ].map((item) => (
-                <div key={item} className="flex items-start gap-3 text-left">
-                  <div className="flex-shrink-0 w-6 h-6 rounded-full gradient-bg flex items-center justify-center mt-0.5">
-                    <svg
-                      className="w-3.5 h-3.5 text-white"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      strokeWidth={3}
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M5 13l4 4L19 7"
-                      />
-                    </svg>
-                  </div>
-                  <span className="text-gray-700 dark:text-gray-300">
-                    {item}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
+          <Phone
+            src="/images/intly/library.jpg"
+            alt="La bibliothèque d'Intly : des histoires et un livre rangés en couvertures, avec leurs photos."
+            priority
+            className="relative mx-auto w-[64%]"
+          />
+          <Cover
+            tint="#F2C94C"
+            spine="#D4AA35"
+            icon={StarIcon}
+            iconFill="#C9A43E"
+            className="absolute -bottom-10 left-[2%] w-[27%] -rotate-6"
+          />
         </div>
       </div>
     </section>
   );
-};
+}
 
-const CTA = () => {
+/* ---------- How it works ---------- */
+
+const STEPS = [
+  {
+    title: "Choisis les photos du jour",
+    body: "Le parc, le goûter, la cabane sous la table. Chaque photo devient une page, dans l'ordre que tu choisis.",
+  },
+  {
+    title: "Choisis les héros",
+    body: "Touche les enfants qui étaient de la journée. Seuls ceux que tu choisis deviennent des personnages.",
+  },
+  {
+    title: "Ajoute un peu de magie, si tu veux",
+    body: "Un thème pour l'aventure, ou rien du tout : l'histoire suit alors simplement vos photos.",
+  },
+];
+
+/** The step dots from the app's creation flow: the current step is a wide pill. */
+function StepDots({ current }: { current: number }) {
   return (
-    <section id="download" className="relative py-24 sm:py-32 overflow-hidden">
-      <div className="absolute inset-0 gradient-bg opacity-95" />
-      <div className="absolute inset-0">
-        <div className="absolute top-10 left-10 w-64 h-64 bg-white/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-10 right-10 w-48 h-48 bg-white/10 rounded-full blur-3xl" />
-      </div>
+    <div className="flex items-center gap-1.5" aria-hidden="true">
+      {[0, 1, 2].map((i) => (
+        <span
+          key={i}
+          className={`h-2 rounded-full ${i === current ? "w-6 bg-lg-primary" : "w-2 bg-lg-line"}`}
+        />
+      ))}
+    </div>
+  );
+}
 
-      <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <Sparkles className="mx-auto mb-6 text-white/80" size={40} />
-
-        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6">
-          Prêt à créer des histoires magiques ?
+function HowItWorks() {
+  return (
+    <section id="comment" className="scroll-mt-16 border-t border-lg-line bg-lg-surface">
+      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
+        <h2 className="max-w-2xl font-serif text-4xl font-semibold leading-tight tracking-[-0.01em] sm:text-5xl">
+          Trois gestes, et l&apos;histoire s&apos;écrit
         </h2>
 
-        <p className="text-lg sm:text-xl text-white/80 mb-10 max-w-2xl mx-auto">
-          Télécharge Intly gratuitement et commence à transformer les photos de
-          tes enfants en aventures extraordinaires.
-        </p>
+        <div className="mt-14 grid gap-14 lg:grid-cols-[1fr_300px] lg:gap-20">
+          <ol className="grid gap-10 sm:grid-cols-3 lg:grid-cols-1 lg:gap-0">
+            {STEPS.map((step, i) => (
+              <li key={step.title} className="lg:border-b lg:border-lg-line lg:py-8 lg:first:pt-0">
+                <div className="flex items-center gap-3 text-sm font-medium text-lg-muted">
+                  <StepDots current={i} />
+                  <span>{i + 1}/3</span>
+                </div>
+                <h3 className="mt-4 font-serif text-2xl font-semibold leading-snug">{step.title}</h3>
+                <p className="mt-2 max-w-md leading-relaxed text-lg-muted">{step.body}</p>
+              </li>
+            ))}
+            <li className="pt-2 sm:col-span-3 lg:col-span-1 lg:pt-8">
+              <p className="font-serif text-2xl italic leading-snug">
+                «&nbsp;Alors, que pourrais-je bien t&apos;inventer&nbsp;? »
+              </p>
+              <p className="mt-2 max-w-md leading-relaxed text-lg-muted">
+                Intly écrit l&apos;histoire en général en moins d&apos;une minute. Si quelque chose se passe mal, tes
+                photos restent là : réessayer ne prend qu&apos;un geste.
+              </p>
+            </li>
+          </ol>
 
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <a
-            href="https://apps.apple.com/fr/app/intly/id6736653996"
-            className="transform hover:scale-105 transition-transform"
-          >
-            <Image
-              src="/images/AppStoreDownload.svg"
-              alt="Télécharger sur l'App Store"
-              width={200}
-              height={60}
-              style={{ objectFit: "contain" }}
-            />
-          </a>
-          <a
-            href="https://play.google.com/store/apps/details?id=io.geniuscodecraft.intly&pcampaignid=web_share"
-            className="transform hover:scale-105 transition-transform"
-          >
-            <Image
-              src="/images/GooglePlayDownload.png"
-              alt="Télécharger sur Google Play"
-              width={200}
-              height={60}
-              style={{ objectFit: "contain" }}
-            />
-          </a>
+          <Phone
+            src="/images/intly/writing.jpg"
+            alt="Intly en train d'écrire l'histoire : un livre ouvert et le message « J'écris ton histoire… »."
+            className="mx-auto w-[260px] lg:sticky lg:top-24 lg:w-full lg:self-start"
+          />
         </div>
       </div>
     </section>
   );
-};
+}
 
-const Footer = () => {
+/* ---------- Reading ---------- */
+
+function Reading() {
   return (
-    <footer className="bg-gray-50 dark:bg-[#0A0818] border-t border-gray-100 dark:border-white/5">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-8">
-          <div className="flex items-center gap-2">
-            <Image
-              src="/images/IntlyLogo.svg"
-              alt="Logo Intly"
-              width={32}
-              height={32}
-            />
-            <span className="text-xl font-bold gradient-text">Intly</span>
-          </div>
+    <section id="lecture" className="scroll-mt-16 border-t border-lg-line">
+      <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 py-20 sm:px-8 lg:grid-cols-[300px_1fr] lg:gap-20 lg:py-28">
+        <Phone
+          src="/images/intly/reader.jpg"
+          alt="La lecture d'un livre dans Intly, avec le bouton « Lire à voix haute »."
+          className="order-2 mx-auto w-[260px] lg:order-1 lg:w-full"
+        />
 
-          <div className="flex flex-wrap justify-center gap-8">
-            <Link
-              href="/intly/legal"
-              className="text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors"
-            >
-              Mentions légales
-            </Link>
-            <Link
-              href="/intly/privacy"
-              className="text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors"
-            >
+        <div className="order-1 lg:order-2">
+          <h2 className="max-w-xl font-serif text-4xl font-semibold leading-tight tracking-[-0.01em] sm:text-5xl">
+            Une histoire qui se lit comme un livre
+          </h2>
+
+          {/* A page of story, with the sentence being read aloud highlighted as in the app. */}
+          <figure className="mt-10 rounded-[8px_22px_22px_8px] border border-lg-line bg-lg-surface p-7 shadow-[inset_6px_0_0_var(--l-raised)] sm:p-9">
+            <blockquote className="font-serif text-[1.3rem] leading-[1.6] sm:text-[1.45rem]">
+              Ce matin-là, Lou et Sam ont trouvé une cascade cachée derrière les fougères.{" "}
+              <mark className="rounded-md bg-[#FFC94D]/45 px-1 text-inherit [box-decoration-break:clone]">
+                «&nbsp;Écoute, a chuchoté Sam, on dirait qu&apos;elle chante.&nbsp;»
+              </mark>{" "}
+              Lou a posé sa main sur la pierre mouillée, et la cascade s&apos;est tue.
+            </blockquote>
+            <figcaption className="mt-6 flex items-center gap-2 text-sm text-lg-muted">
+              <Volume2 size={16} aria-hidden="true" />
+              Lecture à voix haute, page 3 sur 6
+            </figcaption>
+          </figure>
+
+          <ul className="mt-10 grid gap-6 sm:grid-cols-3">
+            <Feature icon={BookOpen} title="Page par page">
+              Une photo, un passage. On tourne la page d&apos;un geste.
+            </Feature>
+            <Feature icon={Volume2} title="À voix haute">
+              Intly lit l&apos;histoire et tourne les pages tout seul.
+            </Feature>
+            <Feature icon={Type} title="Trois tailles">
+              Un texte assez grand pour les petits lecteurs.
+            </Feature>
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Feature({ icon: Icon, title, children }: { icon: typeof Moon; title: string; children: React.ReactNode }) {
+  return (
+    <li>
+      <Icon size={22} strokeWidth={1.75} className="text-lg-link" aria-hidden="true" />
+      <h3 className="mt-3 font-semibold">{title}</h3>
+      <p className="mt-1 text-[15px] leading-relaxed text-lg-muted">{children}</p>
+    </li>
+  );
+}
+
+/* ---------- Books ---------- */
+
+function Books() {
+  return (
+    <section id="livres" className="scroll-mt-16 border-t border-lg-line bg-lg-surface">
+      <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 py-20 sm:px-8 lg:grid-cols-[1fr_300px] lg:gap-20 lg:py-28">
+        <div>
+          <h2 className="max-w-xl font-serif text-4xl font-semibold leading-tight tracking-[-0.01em] sm:text-5xl">
+            Toutes leurs histoires, rangées sur une étagère
+          </h2>
+          <p className="mt-6 max-w-lg text-lg leading-relaxed text-lg-muted">
+            Chaque histoire rejoint ta bibliothèque. Rassemble tes préférées dans un livre : les vacances, l&apos;été,
+            l&apos;année de ses quatre ans.
+          </p>
+          <ul className="mt-10 grid gap-6 sm:grid-cols-2">
+            <Feature icon={Library} title="Des livres">
+              Choisis les histoires et la photo de couverture.
+            </Feature>
+            <Feature icon={FileText} title="Un PDF à partager">
+              Une couverture, puis une page par photo. À imprimer ou à envoyer aux grands-parents.
+            </Feature>
+          </ul>
+        </div>
+
+        <Phone
+          src="/images/intly/pdf.jpg"
+          alt="Le PDF d'une histoire : une couverture sombre avec le titre, puis les pages illustrées par les photos."
+          className="mx-auto w-[260px] lg:w-full"
+        />
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Family ---------- */
+
+const KIDS = [
+  { name: "Lou", age: "6 ans", tint: "#F2C94C" },
+  { name: "Sam", age: "4 ans", tint: "#A7D3D6" },
+  { name: "Noé", age: "2 ans", tint: "#F08A6C" },
+];
+
+function Family() {
+  return (
+    <section className="border-t border-lg-line">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:gap-20 lg:py-28">
+        <div>
+          <h2 className="font-serif text-4xl font-semibold leading-tight tracking-[-0.01em] sm:text-5xl">
+            Tes enfants, héros de chaque histoire
+          </h2>
+          <p className="mt-6 max-w-lg text-lg leading-relaxed text-lg-muted">
+            Ajoute tes enfants une fois, avec leur prénom et leur âge. Intly adapte chaque histoire à ceux qui sont
+            dedans.
+          </p>
+        </div>
+
+        <div className="rounded-[22px] border border-lg-line bg-lg-surface p-7 sm:p-9">
+          <ul className="flex justify-around gap-4">
+            {KIDS.map((k) => (
+              <li key={k.name} className="flex flex-col items-center text-center">
+                <span
+                  className="flex h-[76px] w-[76px] items-center justify-center rounded-full font-serif text-3xl font-semibold text-[#162033] sm:h-[88px] sm:w-[88px]"
+                  style={{ background: k.tint }}
+                  aria-hidden="true"
+                >
+                  {k.name[0]}
+                </span>
+                <span className="mt-3 font-semibold">{k.name}</span>
+                <span className="text-sm text-lg-muted">{k.age}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-8 border-t border-lg-line pt-6 text-[15px] leading-relaxed text-lg-muted">
+            Tes photos, ainsi que les prénoms, âges et genres de tes enfants, sont utilisés uniquement pour écrire tes
+            histoires.{" "}
+            <Link href="/intly/privacy" className="font-medium text-lg-link underline underline-offset-4">
               Politique de confidentialité
             </Link>
-            <Link
-              href="/intly/support"
-              className="text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors"
-            >
-              Support
-            </Link>
-          </div>
-
-          <p className="text-sm text-gray-400 dark:text-gray-500">
-            &copy; {new Date().getFullYear()} Intly
           </p>
         </div>
       </div>
-    </footer>
+    </section>
   );
-};
+}
+
+/* ---------- Bedtime CTA ---------- */
+
+const STARS = [
+  { top: "14%", left: "8%", size: 14, opacity: 0.9 },
+  { top: "30%", left: "22%", size: 8, opacity: 0.5 },
+  { top: "10%", left: "46%", size: 10, opacity: 0.6 },
+  { top: "22%", left: "88%", size: 16, opacity: 0.85 },
+  { top: "62%", left: "93%", size: 9, opacity: 0.5 },
+  { top: "78%", left: "5%", size: 10, opacity: 0.55 },
+  { top: "52%", left: "58%", size: 7, opacity: 0.4 },
+];
+
+function Bedtime() {
+  return (
+    <section id="telecharger" className="relative scroll-mt-16 overflow-hidden bg-bedtime text-bedtime-ink">
+      {STARS.map((s, i) => (
+        <Star
+          key={i}
+          className="absolute text-[#FFC94D]"
+          style={{ top: s.top, left: s.left, width: s.size, height: s.size, opacity: s.opacity }}
+        />
+      ))}
+      <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 py-24 sm:px-8 lg:grid-cols-[1.2fr_1fr] lg:py-32">
+        <div>
+          <h2 className="font-serif text-4xl font-semibold leading-tight tracking-[-0.01em] sm:text-6xl">
+            Ce soir, raconte-leur leur journée
+          </h2>
+          <p className="mt-6 max-w-lg text-lg leading-relaxed text-bedtime-muted">
+            Télécharge Intly et écris votre première histoire avec les photos d&apos;aujourd&apos;hui. Le soir venu, un
+            petit rappel peut même t&apos;y faire penser.
+          </p>
+          <StoreBadges className="mt-9" />
+        </div>
+
+        {/* The evening reminder, as it shows up on the lock screen. */}
+        <div className="mx-auto w-full max-w-sm">
+          <p className="mb-3 text-center text-sm text-bedtime-muted">19:30</p>
+          <div className="flex items-start gap-3 rounded-[22px] bg-white/10 p-4 ring-1 ring-white/10">
+            <LogoTile size={38} className="shrink-0" />
+            <div className="min-w-0 flex-1">
+              <div className="flex items-baseline justify-between gap-2">
+                <p className="text-[15px] font-semibold">L&apos;histoire de Lou et Sam ce soir&nbsp;?</p>
+                <p className="shrink-0 text-xs text-bedtime-muted">maintenant</p>
+              </div>
+              <p className="mt-0.5 text-[15px] text-bedtime-ink/80">Quelques photos et l&apos;histoire s&apos;écrit.</p>
+            </div>
+          </div>
+          <p className="mt-4 text-center text-sm text-bedtime-muted">
+            Choisis l&apos;heure et les jours dans les réglages de l&apos;app.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}

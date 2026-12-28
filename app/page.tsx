@@ -55,11 +55,11 @@ export default function Home() {
           {/* Intly App card */}
           <a
             href="/intly"
-            className="group relative flex flex-col gap-4 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-6 backdrop-blur-sm transition-all duration-300 hover:border-[#8B5CF6]/40 hover:bg-white/[0.06] hover:shadow-[0_0_40px_rgba(139,92,246,0.1)]"
+            className="group relative flex flex-col gap-4 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-6 backdrop-blur-sm transition-all duration-300 hover:border-[#7D9BFF]/40 hover:bg-white/[0.06] hover:shadow-[0_0_40px_rgba(125,155,255,0.12)]"
           >
             <div className="flex items-center justify-between">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#8B5CF6] to-[#EC4899] shadow-lg shadow-[#8B5CF6]/20">
-                <BookOpen size={20} className="text-white" />
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#3155D4] shadow-lg shadow-[#3155D4]/30">
+                <BookOpen size={20} className="text-white" fill="#FFFFFF" fillOpacity={0.15} />
               </div>
               <ArrowUpRight
                 size={18}
@@ -69,7 +69,7 @@ export default function Home() {
             <div>
               <h2 className="text-lg font-semibold text-white">Intly</h2>
               <p className="mt-1 text-sm text-white/40 leading-relaxed">
-                Turn your children&apos;s photos into magical stories.
+                Today&apos;s photos, tonight&apos;s bedtime story.
               </p>
             </div>
             <div className="flex items-center gap-2">

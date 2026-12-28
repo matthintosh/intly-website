@@ -1,28 +1,21 @@
-/* eslint-disable react/no-unescaped-entities */
-import Image from "next/image";
+
+export const metadata = { title: "Politique de confidentialité · Intly" };
 
 export default function Privacy() {
   return (
-    <div className="flex flex-col gap-3">
-      <Image
-        src={"/images/IntlyLogo.svg"}
-        className="self-center"
-        alt="Logo GeniusCodeCraft"
-        width={128}
-        height={128}
-      />
-      <p className="text-5xl">Politique de confidentialité et de sécurité</p>
-      <p className="text-2xl self-start font-bold">1. Introduction</p>
+    <article className="intly-doc">
+      <h1>Politique de confidentialité et de sécurité</h1>
+      <h2>1. Introduction</h2>
       <p>
         Bienvenue sur Intly. Nous nous engageons à protéger votre vie privée et à garantir la sécurité de vos données
         personnelles. Cette politique de confidentialité explique quelles informations nous collectons, comment nous les
         utilisons et comment nous assurons leur protection. En utilisant notre application, vous acceptez les pratiques
         décrites dans cette politique.
       </p>
-      <p className="text-2xl self-start font-bold">2. Collecte des informations</p>
-      <p className="text-xl self-start font-bold">2.1. Informations que nous collectons</p>
+      <h2>2. Collecte des informations</h2>
+      <h3>2.1. Informations que nous collectons</h3>
       <p>Nous collectons différentes informations lorsque vous utilisez notre application, notamment :</p>
-      <ul className="list-disc pl-2">
+      <ul>
         <li>
           <strong>Informations personnelles :</strong> Adresse e-mail, prénom(s) ou surnom(s) de(vos) enfant(s) fournies
           lors de l'inscription ou de l'utilisation de services spécifiques.
@@ -36,9 +29,9 @@ export default function Privacy() {
           IP.
         </li>
       </ul>
-      <p className="text-xl self-start font-bold">2.2. Méthodes de collecte</p>
+      <h3>2.2. Méthodes de collecte</h3>
       <p>Nous recueillons des informations de différentes manières :</p>
-      <ul className="list-disc pl-2">
+      <ul>
         <li>
           <strong>Directement auprès de vous lorsque vous créez un compte ou utilisez des services.</strong>
         </li>
@@ -46,9 +39,9 @@ export default function Privacy() {
           <strong>Automatiquement</strong> par le biais de cookies, balises web, et technologies similaires.
         </li>
       </ul>
-      <p className="text-2xl self-start font-bold">3. Utilisation des informations</p>
+      <h2>3. Utilisation des informations</h2>
       <p>Nous utilisons les données collectées pour :</p>
-      <ul className="list-disc pl-2">
+      <ul>
         <li>
           <strong>Fournir et améliorer nos services :</strong> Améliorer l'expérience utilisateur, fournir des
           fonctionnalités personnalisées, corriger des bugs, etc.
@@ -67,12 +60,12 @@ export default function Privacy() {
           <strong>Respecter nos obligations légales :</strong> Conformité avec les lois en vigueur.
         </li>
       </ul>
-      <p className="text-xl self-start font-bold">4. Partage des informations</p>
+      <h3>4. Partage des informations</h3>
       <p>
         Nous ne vendons, ni ne louons vos informations personnelles à des tiers. Nous partageons vos données dans les
         cas suivants :
       </p>
-      <ul className="list-disc pl-2">
+      <ul>
         <li>
           <strong>Fournisseurs de services tiers :</strong> Nous pouvons partager des informations avec des partenaires
           de confiance qui fournissent des services en notre nom (hébergement, analyse, assistance, etc.).
@@ -86,12 +79,12 @@ export default function Privacy() {
           enquêter sur une activité frauduleuse.
         </li>
       </ul>
-      <p className="text-xl self-start font-bold">5. Sécurité des données</p>
+      <h3>5. Sécurité des données</h3>
       <p>
         Nous mettons en place des mesures de sécurité techniques, administratives et physiques pour protéger vos données
         contre tout accès non autorisé, modification, divulgation ou destruction. Parmi ces mesures figurent :
       </p>
-      <ul className="list-disc pl-2">
+      <ul>
         <li>
           <strong>Chiffrement des données :</strong> Nous utilisons le chiffrement (SSL/TLS) pour protéger les
           transmissions de données sensibles.
@@ -109,12 +102,12 @@ export default function Privacy() {
           Bien que nous nous efforcions de protéger vos informations, nous ne pouvons garantir une sécurité absolue.
         </p>
       </ul>
-      <p className="text-xl self-start font-bold">6. Vos droits</p>
+      <h3>6. Vos droits</h3>
       <p>
         Conformément aux lois en vigueur (telles que le RGPD pour les utilisateurs en Europe), vous avez des droits sur
         vos données personnelles, notamment :
       </p>
-      <ul className="list-disc pl-2">
+      <ul>
         <li>
           <strong>Accès</strong> : Vous pouvez demander une copie des données personnelles que nous détenons.
         </li>
@@ -136,12 +129,12 @@ export default function Privacy() {
           direct ou dans d'autres contextes.
         </li>
       </ul>
-      <p className="text-xl self-start font-bold">7. Cookies et technologies similaires</p>
+      <h3>7. Cookies et technologies similaires</h3>
       <p>
         Notre application utilise des cookies pour vous fournir une expérience utilisateur optimisée. Les cookies nous
         permettent de :
       </p>
-      <ul className="list-disc pl-2">
+      <ul>
         <li>Mémoriser vos préférences.</li>
         <li>Analyser l'utilisation de notre application.</li>
       </ul>
@@ -150,19 +143,19 @@ export default function Privacy() {
         fonctionnalités de l'application.
       </p>
 
-      <p className="text-xl self-start font-bold">8. Modifications de la politique de confidentialité</p>
+      <h3>8. Modifications de la politique de confidentialité</h3>
       <p>
         Nous pouvons modifier cette politique de confidentialité à tout moment. Les mises à jour seront publiées dans
         l'application et la date de la dernière modification sera actualisée en haut de cette page. Nous vous
         encourageons à consulter régulièrement cette politique pour rester informé des changements.
       </p>
 
-      <p className="text-xl self-start font-bold">9. Contact</p>
+      <h3>9. Contact</h3>
       <p>
         Si vous avez des questions ou préoccupations concernant cette politique de confidentialité, ou si vous souhaitez
         exercer vos droits, veuillez nous contacter à l'adresse suivante :
       </p>
-      <ul className="list-disc pl-2">
+      <ul>
         <li>
           <strong>E-mail</strong> : matthieu@geniuscodecraft.io
         </li>
@@ -170,6 +163,6 @@ export default function Privacy() {
           <strong>Adresse postale</strong> : GeniusCodeCraft, 57 Boulevard Victor Hugo, 93400 Saint-Ouen-Sur-Seine
         </li>
       </ul>
-    </div>
+    </article>
   );
 }

@@ -31,23 +31,72 @@ body {
   }
 }
 
-.gradient-text {
-  background: linear-gradient(135deg, #8B5CF6, #EC4899, #F59E0B);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+/* Intly: Lagoon palette from the app ("day" light, "bedtime" dark). */
+.intly {
+  --l-bg: #f5f8fc;
+  --l-surface: #ffffff;
+  --l-raised: #e6edf7;
+  --l-ink: #162033;
+  --l-muted: #56627a;
+  --l-line: #dae2ee;
+  --l-primary: #3155d4;
+  --l-on-primary: #ffffff;
+  --l-link: #2e4fc4;
+  --l-star: #ffc94d;
+  background: var(--l-bg);
+  color: var(--l-ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
 }
 
-.gradient-bg {
-  background: linear-gradient(135deg, #8B5CF6, #EC4899);
+@media (prefers-color-scheme: dark) {
+  .intly {
+    --l-bg: #0e1424;
+    --l-surface: #162038;
+    --l-raised: #1e2a47;
+    --l-ink: #eef2fa;
+    --l-muted: #9aa6c0;
+    --l-line: #27355a;
+    --l-primary: #7d9bff;
+    --l-on-primary: #0e1424;
+    --l-link: #94aeff;
+  }
 }
 
-.glass {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+.intly ::selection {
+  background: var(--l-star);
+  color: #162033;
 }
 
-.dark .glass {
-  background: rgba(12, 10, 29, 0.7);
+.intly :focus-visible {
+  outline: 3px solid var(--l-primary);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
+
+/* Covers fan out from behind the phone once, on load. */
+@keyframes fan-left {
+  from { transform: translateX(40%) rotate(0deg); }
+  to { transform: translateX(0) rotate(-11deg); }
+}
+@keyframes fan-right {
+  from { transform: translateX(-40%) rotate(0deg); }
+  to { transform: translateX(0) rotate(11deg); }
+}
+.fan-left { transform: rotate(-11deg); animation: fan-left 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s both; }
+.fan-right { transform: rotate(11deg); animation: fan-right 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fan-left, .fan-right { animation: none; }
+}
+
+/* Long-form documents (legal, privacy, support). */
+.intly-doc { line-height: 1.7; color: var(--l-ink); }
+.intly-doc h1 { font-family: var(--font-fraunces), Georgia, serif; font-weight: 600; font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.15; letter-spacing: -0.01em; margin-bottom: 2rem; }
+.intly-doc h2 { font-family: var(--font-fraunces), Georgia, serif; font-weight: 600; font-size: 1.375rem; line-height: 1.3; margin-top: 2.5rem; margin-bottom: 0.75rem; }
+.intly-doc h3 { font-weight: 600; font-size: 1.0625rem; margin-top: 1.5rem; margin-bottom: 0.5rem; }
+.intly-doc p { margin-bottom: 1rem; }
+.intly-doc ul { list-style: disc; padding-left: 1.25rem; margin-bottom: 1rem; }
+.intly-doc li { margin-bottom: 0.5rem; }
+.intly-doc a { color: var(--l-link); text-decoration: underline; text-underline-offset: 3px; }
+.intly-doc strong { font-weight: 600; }

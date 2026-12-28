@@ -1,22 +1,17 @@
-/* eslint-disable react/no-unescaped-entities */
-import Image from "next/image";
+import { SUPPORT_EMAIL } from "../components/brand";
 
-export default function Legal() {
+export const metadata = { title: "Support · Intly" };
+
+export default function Support() {
   return (
-    <div className="flex flex-col gap-3">
-      <Image
-        src={"/images/IntlyLogo.svg"}
-        className="self-center"
-        alt="Logo GeniusCodeCraft"
-        width={128}
-        height={128}
-      />
-      <p className="text-5xl">Support et assistance</p>
-      <p className="text-2xl self-start font-bold">Une question ? un problème avec l'application ?</p>
+    <article className="intly-doc">
+      <h1>Support et assistance</h1>
+      <h2>Une question ? Un problème avec l&apos;application ?</h2>
       <p>
-        Pour toute question ou assistance dans l'utilisation de l'application Intly, merci d'envoyer un email à{" "}
-        <strong>matthieu@geniuscodecraft.io</strong>
+        Pour toute question ou aide dans l&apos;utilisation de l&apos;application Intly, écris-nous à{" "}
+        <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>. Indique si possible ton modèle de téléphone et ce qui
+        s&apos;est passé : nous te répondrons au plus vite.
       </p>
-    </div>
+    </article>
   );
 }
