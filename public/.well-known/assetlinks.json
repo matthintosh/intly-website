@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.geniuscodecraft.intly",
+      "sha256_cert_fingerprints": [
+        "C2:55:2F:73:2F:71:FA:C9:14:60:4B:4B:9F:7C:98:A2:CA:78:77:AB:EB:B2:5A:B2:54:59:1C:29:55:F2:98:B2"
+      ]
+    }
+  }
+]

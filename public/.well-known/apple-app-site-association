@@ -7,11 +7,13 @@
         ],
         "components": [
           {
-            "/":"/",
-            "exclude":true,
-            "comment":"Exclude domain root to match"
+            "/": "/intly/auth",
+            "comment": "Match Intly magic link and password recovery URLs"
           },
-          {"/":"/intly/app","comment":"Only match with intly/app to match"}
+          {
+            "/": "/intly/auth/*",
+            "comment": "Match Intly auth subpaths"
+          }
         ]
       }
     ]
